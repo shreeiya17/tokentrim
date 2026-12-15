@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TokenTrim
 
-## Getting Started
+TokenTrim is a free web tool that shows teams what they spend on LLM APIs and how much they could save. You describe your workload in plain English or fill in a form, and TokenTrim returns a cost breakdown with cheaper model options, missed pricing levers (caching, batch, routing) and total monthly and annual savings. It is built for engineers and founders whose API bill keeps growing, and it is a lead-generation asset for Meterline.
 
-First, run the development server:
+**Live demo:** https://tokentrim-five-lime.vercel.app/
+
+**Demo video:** coming soon
+
+## Screenshots
+
+Coming soon.
+
+## Quick start
+
+Requires Node.js 22 or newer.
 
 ```bash
+git clone https://github.com/shreeiya17/tokentrim.git
+cd tokentrim
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Run the checks used by CI:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run typecheck
+npm test
+```
 
-## Learn More
+### Deploy
 
-To learn more about Next.js, take a look at the following resources:
+Import the repository into Vercel (framework preset: Next.js), add the environment variables below, and deploy. Every push to `main` redeploys automatically.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Environment variables
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+See `.env.example`. Real values go in `.env.local` locally and in the Vercel project settings in production. Never commit them.
 
-## Deploy on Vercel
+## Decisions
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. **Cost engine is plain TypeScript with no AI.** The LLM is used only to turn a plain-English description into workload fields. All cost math and recommendations are deterministic, so they are testable and explainable.
+2. **Disabled Next.js cache components.** Report pages are database-backed, and the extra caching rules add complexity with no benefit here.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+More decisions will be added as the build progresses.
