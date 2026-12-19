@@ -1,0 +1,23 @@
+{
+  "tierRank": { "small": 1, "mid": 2, "flagship": 3 },
+  "frontier": ["claude-fable-5-2", "claude-opus-5-5", "gpt-6.3-astra", "gemini-4-carbon"],
+  "minTier": {
+    "chat": { "frontier": "flagship", "good_enough": "mid", "cheapest": "mid" },
+    "classification": { "frontier": "flagship", "good_enough": "small", "cheapest": "small" },
+    "summarisation": { "frontier": "flagship", "good_enough": "mid", "cheapest": "small" },
+    "code": { "frontier": "flagship", "good_enough": "mid", "cheapest": "mid" },
+    "rag": { "frontier": "flagship", "good_enough": "mid", "cheapest": "small" },
+    "agentic": { "frontier": "flagship", "good_enough": "flagship", "cheapest": "mid" }
+  },
+  "sources": [
+    { "claim": "Haiku-class small models are positioned for classification, extraction and routing", "url": "https://platform.claude.com/docs/en/about-claude/pricing" },
+    { "claim": "Sonnet-class mid models are positioned as the best balance of speed and intelligence", "url": "https://platform.claude.com/docs/en/about-claude/pricing" },
+    { "claim": "Fable and Opus are positioned for demanding reasoning, long-horizon agentic work and agentic coding", "url": "https://platform.claude.com/docs/en/about-claude/pricing" },
+    { "claim": "GPT-OSS 120B is OpenAI's flagship open-weight model hosted on Groq", "url": "https://console.groq.com/docs/models" }
+  ],
+  "judgment": [
+    "The frontier list holds the top model of each closed-source provider. Mistral Large 4, DeepSeek V4 Pro and GPT-OSS 120B are flagship tier for their provider but are not treated as frontier-class.",
+    "Minimum tiers per task type are my judgment: agentic work keeps at least a mid model, and high-stakes quality requirements keep the flagship tier.",
+    "Add independent benchmark links (for example a public leaderboard) to the sources list before submission."
+  ]
+}
