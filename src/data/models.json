@@ -12,7 +12,10 @@
     "cacheStacksWithBatch": true,
     "source": "https://platform.claude.com/docs/en/about-claude/pricing",
     "checked": "2026-12-17",
-    "notes": "Same price as Claude Mythos 5.2, which is not publicly available."
+    "notes": "Same price as Claude Mythos 5.2, which is not publicly available.",
+    "role": "flagship",
+    "index": 62,
+    "tierEvidence": "benchmark"
   },
   {
     "provider": "anthropic",
@@ -27,7 +30,10 @@
     "cacheStacksWithBatch": true,
     "source": "https://platform.claude.com/docs/en/about-claude/pricing",
     "checked": "2026-12-17",
-    "notes": "Listed as an extra, cheaper top-tier option."
+    "notes": "Listed as an extra, cheaper top-tier option.",
+    "role": "flagship",
+    "index": 55,
+    "tierEvidence": "benchmark"
   },
   {
     "provider": "anthropic",
@@ -41,7 +47,10 @@
     "batchDiscount": 0.5,
     "cacheStacksWithBatch": true,
     "source": "https://platform.claude.com/docs/en/about-claude/pricing",
-    "checked": "2026-12-17"
+    "checked": "2026-12-17",
+    "role": "mid",
+    "index": 52,
+    "tierEvidence": "benchmark"
   },
   {
     "provider": "anthropic",
@@ -56,7 +65,10 @@
     "cacheStacksWithBatch": true,
     "source": "https://platform.claude.com/docs/en/about-claude/pricing",
     "checked": "2026-12-17",
-    "notes": "Rates apply to prompts up to 100,000 tokens; above that input is $0.50 and output is $2.50."
+    "notes": "Rates apply to prompts up to 100,000 tokens; above that input is $0.50 and output is $2.50.",
+    "role": "smallest",
+    "index": 34,
+    "tierEvidence": "benchmark"
   },
   {
     "provider": "openai",
@@ -71,7 +83,10 @@
     "cacheStacksWithBatch": true,
     "source": "https://developers.openai.com/api/docs/pricing",
     "checked": "2026-12-17",
-    "notes": "Short-context rates (up to 272,000 input tokens)."
+    "notes": "Short-context rates (up to 272,000 input tokens).",
+    "role": "flagship",
+    "index": 61,
+    "tierEvidence": "benchmark"
   },
   {
     "provider": "openai",
@@ -86,7 +101,10 @@
     "cacheStacksWithBatch": true,
     "source": "https://developers.openai.com/api/docs/pricing",
     "checked": "2026-12-17",
-    "notes": "Short-context rates."
+    "notes": "Short-context rates.",
+    "role": "mid",
+    "index": 54,
+    "tierEvidence": "benchmark"
   },
   {
     "provider": "openai",
@@ -101,7 +119,10 @@
     "cacheStacksWithBatch": true,
     "source": "https://developers.openai.com/api/docs/pricing",
     "checked": "2026-12-17",
-    "notes": "Extra option between Sol and Luna. Short-context rates."
+    "notes": "Extra option between Sol and Luna. Short-context rates.",
+    "role": "mid",
+    "index": 47,
+    "tierEvidence": "benchmark"
   },
   {
     "provider": "openai",
@@ -116,7 +137,10 @@
     "cacheStacksWithBatch": true,
     "source": "https://developers.openai.com/api/docs/pricing",
     "checked": "2026-12-17",
-    "notes": "Short-context rates."
+    "notes": "Short-context rates.",
+    "role": "smallest",
+    "index": 24,
+    "tierEvidence": "benchmark"
   },
   {
     "provider": "google",
@@ -131,13 +155,16 @@
     "cacheStacksWithBatch": false,
     "source": "https://ai.google.dev/gemini-api/docs/pricing",
     "checked": "2026-12-17",
-    "notes": "Implicit caching only. From 2027-01-12 cache writes on Gemini 4 models cost 1.25x input. Docs do not say whether caching stacks with batch; treated as not stacking (conservative)."
+    "notes": "Implicit caching only. From 2027-01-12 cache writes on Gemini 4 models cost 1.25x input. Docs do not say whether caching stacks with batch; treated as not stacking (conservative).",
+    "role": "flagship",
+    "index": 55,
+    "tierEvidence": "benchmark"
   },
   {
     "provider": "google",
     "id": "gemini-3.8-flash",
     "name": "Gemini 3.8 Flash",
-    "tier": "mid",
+    "tier": "small",
     "input": 0.75,
     "output": 3.75,
     "cachedInput": 0.075,
@@ -156,7 +183,10 @@
         "cacheStoragePerMTokHour": 1
       }
     ],
-    "notes": "Promotional price through 2026-12-31; doubles from 2027-01-01. Docs do not say whether caching stacks with batch; treated as not stacking (conservative)."
+    "notes": "Promotional price through 2026-12-31; doubles from 2027-01-01. Docs do not say whether caching stacks with batch; treated as not stacking (conservative).",
+    "role": "mid",
+    "index": null,
+    "tierEvidence": "judgment"
   },
   {
     "provider": "google",
@@ -172,13 +202,16 @@
     "cacheStacksWithBatch": false,
     "source": "https://ai.google.dev/gemini-api/docs/pricing",
     "checked": "2026-12-17",
-    "notes": "Docs do not say whether caching stacks with batch; treated as not stacking (conservative)."
+    "notes": "Docs do not say whether caching stacks with batch; treated as not stacking (conservative).",
+    "role": "smallest",
+    "index": null,
+    "tierEvidence": "judgment"
   },
   {
     "provider": "mistral",
     "id": "mistral-large-4",
     "name": "Mistral Large 4",
-    "tier": "flagship",
+    "tier": "small",
     "input": 0.7,
     "output": 2.1,
     "cachedInput": 0.07,
@@ -186,13 +219,16 @@
     "batchDiscount": 0.5,
     "cacheStacksWithBatch": true,
     "source": "https://docs.mistral.ai/inference/pricing",
-    "checked": "2026-12-17"
+    "checked": "2026-12-17",
+    "role": "flagship",
+    "index": 24,
+    "tierEvidence": "benchmark"
   },
   {
     "provider": "mistral",
     "id": "mistral-5-flash",
     "name": "Mistral 5 Flash",
-    "tier": "mid",
+    "tier": "small",
     "input": 0.21,
     "output": 0.6,
     "cachedInput": 0.025,
@@ -200,7 +236,10 @@
     "batchDiscount": 0.5,
     "cacheStacksWithBatch": true,
     "source": "https://docs.mistral.ai/inference/pricing",
-    "checked": "2026-12-17"
+    "checked": "2026-12-17",
+    "role": "mid",
+    "index": 37,
+    "tierEvidence": "benchmark"
   },
   {
     "provider": "mistral",
@@ -214,13 +253,16 @@
     "batchDiscount": 0.5,
     "cacheStacksWithBatch": true,
     "source": "https://docs.mistral.ai/inference/pricing",
-    "checked": "2026-12-17"
+    "checked": "2026-12-17",
+    "role": "smallest",
+    "index": 33,
+    "tierEvidence": "benchmark"
   },
   {
     "provider": "deepseek",
     "id": "deepseek-v4-pro",
     "name": "DeepSeek V4 Pro",
-    "tier": "flagship",
+    "tier": "small",
     "input": 1.32,
     "output": 3.96,
     "cachedInput": 0.044,
@@ -229,7 +271,10 @@
     "cacheStacksWithBatch": null,
     "source": "https://api-docs.deepseek.com/quick_start/pricing",
     "checked": "2026-12-17",
-    "notes": "Peak-hour rates, used as the conservative default. Off-peak rates are half."
+    "notes": "Peak-hour rates, used as the conservative default. Off-peak rates are half.",
+    "role": "flagship",
+    "index": null,
+    "tierEvidence": "judgment"
   },
   {
     "provider": "deepseek",
@@ -244,13 +289,16 @@
     "cacheStacksWithBatch": null,
     "source": "https://api-docs.deepseek.com/quick_start/pricing",
     "checked": "2026-12-17",
-    "notes": "DeepSeek currently lists only two models, so Flash is both its mid and smallest option. Peak-hour rates; off-peak is half. No batch API listed."
+    "notes": "DeepSeek currently lists only two models, so Flash is both its mid and smallest option. Peak-hour rates; off-peak is half. No batch API listed.",
+    "role": "smallest",
+    "index": 38,
+    "tierEvidence": "benchmark"
   },
   {
     "provider": "groq",
     "id": "gpt-oss-120b",
     "name": "GPT-OSS 120B (Groq)",
-    "tier": "flagship",
+    "tier": "small",
     "input": 0.33,
     "output": 0.71,
     "cachedInput": 0.165,
@@ -259,13 +307,16 @@
     "cacheStacksWithBatch": false,
     "source": "https://console.groq.com/docs/models",
     "checked": "2026-12-17",
-    "notes": "Open-weight model hosted on Groq. Cached input is 50% off; the caching discount does not stack with the batch discount."
+    "notes": "Open-weight model hosted on Groq. Cached input is 50% off; the caching discount does not stack with the batch discount.",
+    "role": "flagship",
+    "index": null,
+    "tierEvidence": "judgment"
   },
   {
     "provider": "groq",
     "id": "qwen3.8-27b",
     "name": "Qwen3.8 27B (Groq, preview)",
-    "tier": "mid",
+    "tier": "small",
     "input": 0.8,
     "output": 4,
     "cachedInput": null,
@@ -274,7 +325,10 @@
     "cacheStacksWithBatch": null,
     "source": "https://console.groq.com/docs/models",
     "checked": "2026-12-17",
-    "notes": "Preview model. Groq's Llama models show Contact Sales with no public price, so they are excluded."
+    "notes": "Preview model. Groq's Llama models show Contact Sales with no public price, so they are excluded.",
+    "role": "mid",
+    "index": null,
+    "tierEvidence": "judgment"
   },
   {
     "provider": "groq",
@@ -288,6 +342,45 @@
     "batchDiscount": 0.5,
     "cacheStacksWithBatch": false,
     "source": "https://console.groq.com/docs/models",
-    "checked": "2026-12-17"
+    "checked": "2026-12-17",
+    "role": "smallest",
+    "index": null,
+    "tierEvidence": "judgment"
+  },
+  {
+    "provider": "google",
+    "id": "gemini-4-neon",
+    "name": "Gemini 4 Neon",
+    "tier": "flagship",
+    "input": 3,
+    "output": 15,
+    "cachedInput": 0.15,
+    "cacheWriteMultiplier": null,
+    "batchDiscount": 0.5,
+    "cacheStacksWithBatch": false,
+    "source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "checked": "2026-12-17",
+    "notes": "Implicit caching only. From 2027-01-12 cache writes on Gemini 4 models cost 1.25x input. Docs do not say whether caching stacks with batch; treated as not stacking (conservative).",
+    "role": "flagship",
+    "index": 59,
+    "tierEvidence": "benchmark"
+  },
+  {
+    "provider": "google",
+    "id": "gemini-helium",
+    "name": "Gemini Helium",
+    "tier": "flagship",
+    "input": 1.5,
+    "output": 7.5,
+    "cachedInput": 0.075,
+    "cacheWriteMultiplier": null,
+    "batchDiscount": 0.5,
+    "cacheStacksWithBatch": false,
+    "source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "checked": "2026-12-17",
+    "notes": "Implicit caching only. From 2027-01-12 cache writes on Gemini 4 models cost 1.25x input. Docs do not say whether caching stacks with batch; treated as not stacking (conservative).",
+    "role": "mid",
+    "index": 55,
+    "tierEvidence": "benchmark"
   }
 ]

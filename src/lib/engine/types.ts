@@ -15,6 +15,9 @@ export interface ModelPrice {
   id: string;
   name: string;
   tier: Tier;
+  role: "flagship" | "mid" | "smallest";
+  index: number | null;
+  tierEvidence: "benchmark" | "judgment";
   input: number;
   output: number;
   cachedInput: number | null;

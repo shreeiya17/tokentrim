@@ -59,10 +59,12 @@ function eligible(m: ModelPrice, quality: Quality, task: TaskType): boolean {
 }
 
 function tradeoffFor(m: ModelPrice, current: ModelPrice): string {
-  if (m.id === current.id) return "Keep your current model and apply the pricing levers only.";
-  if (tiers.tierRank[m.tier] < tiers.tierRank[current.tier]) return "Lower quality tier: test it on your own prompts before switching.";
-  if (m.provider !== current.provider) return "Same quality tier from another provider: check integration, limits and data terms.";
-  return "Same provider and tier: a low-risk switch.";
+  let t: string;
+  if (m.id === current.id) t = "Keep your current model and apply the pricing levers only.";
+  else if (tiers.tierRank[m.tier] < tiers.tierRank[current.tier]) t = "Lower quality tier: test it on your own prompts before switching.";
+  else if (m.provider !== current.provider) t = "Same quality tier from another provider: check integration, limits and data terms.";
+  else t = "Same provider and tier: a low-risk switch.";
+  return m.tierEvidence === "judgment" ? t + " Its tier is a judgment call, not a benchmark score." : t;
 }
 
 const usd = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
