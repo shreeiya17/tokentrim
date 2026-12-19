@@ -1,4 +1,3 @@
-cat > BUILD_LOG.md <<'EOF'
 # Build Log
 
 ## Day 1 — 2026-12-15
@@ -42,7 +41,27 @@ cat > BUILD_LOG.md <<'EOF'
 - Vitest 5 would not install because the scaffold pinned `@types/node` 20. I upgraded to 22 and pinned ESLint 9, since the Next ESLint plugins do not support ESLint 10 yet. Resolved.
 
 **Tomorrow:** Finish the cost engine with 8+ tests and the price and tier data files, then build the workload form with persistence and the results page. Follow up on replies to the customer research messages.
-EOF
-git add BUILD_LOG.md
-git commit -m "docs: restructure build log for readability"
-git push
+
+## Day 3 — 2026-12-17
+
+**Hours worked:** 0
+
+**Shipped today:** Nothing was committed. I had university practical exams and spent the day preparing for them.
+
+**Learned:** I used the gaps in the day to think through the product design, in particular how to keep the cost math deterministic and how to explain recommendations honestly.
+
+**Stuck on:** Time. Exams took the whole day.
+
+**Tomorrow:** Study again for exams, then build in the evening if time allows.
+
+## Day 4 — 2026-12-18
+
+**Hours worked:** 0
+
+**Shipped today:** Nothing was committed. Second day of practical exams.
+
+**Learned:** The price research and the engine were the biggest risks, so I planned to do them first when exams ended.
+
+**Stuck on:** Time. Exams took the whole day.
+
+**Tomorrow:** Research official prices, build and test the cost engine, tier the models and build the form.
