@@ -65,3 +65,26 @@
 **Stuck on:** Time. Exams took the whole day.
 
 **Tomorrow:** Research official prices, build and test the cost engine, tier the models and build the form.
+
+## Day 5 — 2026-12-19
+
+**Hours worked:** 7
+
+**Shipped today:**
+
+- Researched current prices for 6 providers from their official pages and stored them in one data file with source URLs and check dates. Generated PRICING_SOURCES.md from it.
+- Built the deterministic cost engine (model change or routing, batch, caching on the chosen model, committed discount, applied in a fixed order so savings are never counted twice) with 18 passing tests, including one proving the levers add up exactly to the total.
+- Built the Zod validator for LLM intake output, ready for the plain-English feature.
+- Tiered 21 models using a public benchmark leaderboard and flagged the 6 with no score as judgment calls. Generated MODEL_TIERS.md from the same data.
+- Built the landing page, the workload form with browser-saved state, and the results page with headline numbers, lever chart and top-3 model options.
+- Sent the customer research questions to more people for the remaining conversations. One real reply so far, and I am waiting on others.
+
+**Learned:**
+
+- Provider pages disagreed with third-party blogs, so only official pages are used.
+- A provider's flagship label does not match its benchmark score (Mistral Large 4 scores below its cheaper models), so tiers follow scores and not names.
+- Gemini 3.8 Flash doubles in price on 2027-01-01, so the engine chooses prices by date.
+
+**Stuck on:** Two days lost to practical exams, so the research, engine and UI all landed today. Usage limits also paused my work for several hours.
+
+**Tomorrow:** Database and shareable report page with a dynamic share image, lead form with email, plain-English intake with fallback and spend cap, rate limiting, then Lighthouse checks.
