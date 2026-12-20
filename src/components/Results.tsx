@@ -2,7 +2,7 @@ import { ASSUMPTIONS } from "../lib/engine/engine";
 import { getModel } from "../lib/engine/pricing";
 import type { LeverSavings, Report } from "../lib/engine/types";
 
-const usd = (n: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(n);
+const usd = (n: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: Math.abs(n) < 100 ? 2 : 0 }).format(n);
 
 const LEVERS: ReadonlyArray<readonly [keyof LeverSavings, string]> = [
   ["downgrade", "Model change"],
