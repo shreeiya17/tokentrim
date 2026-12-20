@@ -120,6 +120,7 @@ export default function SaveReport({ lines, verdict }: { lines: WorkloadLine[]; 
       )}
 
       <div className="mt-4 border-t border-slate-200 pt-4">
+        <p className="mb-2 text-sm text-slate-700">Not the person who pays the bill? Create a link and send it to whoever does.</p>
         {!link && (
           <button type="button" onClick={createLink} disabled={busy} className="rounded-md border border-slate-500 bg-white px-4 py-2 font-medium hover:bg-slate-100 disabled:opacity-60">Create a shareable link</button>
         )}
