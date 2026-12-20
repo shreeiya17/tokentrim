@@ -1,6 +1,6 @@
 # Tests
 
-28 automated tests, written with Vitest. They run in CI on every push (see `.github/workflows/ci.yml`).
+30 automated tests, written with Vitest. They run in CI on every push (see `.github/workflows/ci.yml`).
 
 How to run them:
 
@@ -31,7 +31,9 @@ Covers: cost engine: baseline and levers; cost engine: levers are not double-cou
 
 Covers: plain-English intake pipeline.
 
-- returns validated lines and marks inferred fields
+- returns validated lines and marks every field the user did not state as estimated
+- treats everything as an estimate when the model claims nothing was stated
+- shows a clear message when the model finds no workload in the text
 - falls back with a clear message when the model returns unusable output
 - falls back when the model call fails or times out
 - does not call the model once the daily cap is reached

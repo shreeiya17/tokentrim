@@ -5,7 +5,7 @@ import { runIntake } from "../../../lib/intake";
 import { clientIp, dailyCapMicro, rateLimit } from "../../../lib/limits";
 import { getStore } from "../../../lib/redis";
 
-const STATUS = { empty: 400, too_long: 400, cap: 429, llm_error: 502, invalid: 422 } as const;
+const STATUS = { empty: 400, too_long: 400, cap: 429, llm_error: 502, invalid: 422, no_workload: 422 } as const;
 
 export async function POST(req: Request) {
   const apiKey = process.env.GROQ_API_KEY;

@@ -13,6 +13,7 @@ export const intakeLineSchema = z.object({
   quality: z.enum(["frontier", "good_enough", "cheapest"]),
   repeatedPrefixShare: z.number().min(0).max(1),
   batchableShare: z.number().min(0).max(1),
+  statedFields: z.array(z.string()).default([]),
   inferredFields: z.array(z.string()).default([]),
 });
 
@@ -38,4 +39,15 @@ export function parseIntakeOutput(raw: string): IntakeParseResult {
     return { ok: false, error: msg };
   }
   return { ok: true, data: parsed.data };
+}
+
+/** True when the model answered with an empty list of lines, meaning it found no workload in the text. */
+export function isEmptyIntake(raw: string): boolean {
+  const text = raw.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
+  try {
+    const value = JSON.parse(text) as { lines?: unknown };
+    return Array.isArray(value.lines) && value.lines.length === 0;
+  } catch {
+    return false;
+  }
 }
