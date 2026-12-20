@@ -1,16 +1,14 @@
 import { MAX_INTAKE_CHARS } from "./constants";
 import { getModel } from "./engine/pricing";
 import { buildSystemPrompt } from "./intakePrompt";
+import { normalizeLine } from "./intakeNormalize";
 import { reserveSpend, settleSpend, type Store } from "./limits";
-import { isEmptyIntake, parseIntakeOutput, type IntakeOutput } from "./schemas/workload";
+import { intakeSchema, parseRawIntake, type IntakeOutput } from "./schemas/workload";
 
 export const INTAKE_MODEL = "openai/gpt-oss-20b";
 const PRICE_ID = "gpt-oss-20b";
 /** Worst case for one call (about 1,500 prompt and 2,000 completion tokens), in micro-dollars. */
 export const RESERVE_MICRO = 1500;
-
-/** Every value the intake can fill. Anything the model does not list as stated is shown to the user as an estimate. */
-export const INTAKE_FIELDS = ["modelId", "requestsPerMonth", "inputTokens", "outputTokens", "task", "quality", "repeatedPrefixShare", "batchableShare"] as const;
 
 export interface LlmResult {
   content: string;
@@ -32,6 +30,10 @@ const MESSAGES: Record<IntakeFailure, string> = {
 };
 const fail = (reason: IntakeFailure): IntakeResult => ({ ok: false, reason, message: MESSAGES[reason] });
 
+/**
+ * Pipeline: spend check, model call, structure check, defaults added in code, strict validation.
+ * The model only extracts what the user said. Code fills the gaps and marks them as estimates.
+ */
 export async function runIntake(text: string, deps: { store: Store; callLlm: CallLlm; capMicro: number }): Promise<IntakeResult> {
   const trimmed = text.trim();
   if (!trimmed) return fail("empty");
@@ -52,17 +54,18 @@ export async function runIntake(text: string, deps: { store: Store; callLlm: Cal
   const actual = used > 0 ? Math.ceil(result.promptTokens * price.input + result.completionTokens * price.output) : RESERVE_MICRO;
   await settleSpend(deps.store, RESERVE_MICRO, actual);
 
-  if (isEmptyIntake(result.content)) return fail("no_workload");
-  const parsed = parseIntakeOutput(result.content);
-  if (!parsed.ok) {
-    console.error("Intake output rejected:", parsed.error, result.content.slice(0, 300));
+  const raw = parseRawIntake(result.content);
+  if (!raw.ok) {
+    console.error("Intake output rejected:", raw.error, result.content.slice(0, 300));
     return fail("invalid");
   }
-  // The model only says what the user stated. Everything else is marked as an estimate here, in code,
-  // so the model can never under-report its own guesses.
-  const lines = parsed.data.lines.map((l) => ({
-    ...l,
-    inferredFields: INTAKE_FIELDS.filter((f) => !l.statedFields.includes(f)) as string[],
-  }));
-  return { ok: true, lines };
+  const lines = raw.lines.map(normalizeLine).filter((l): l is NonNullable<typeof l> => l !== null);
+  if (lines.length === 0) return fail("no_workload");
+
+  const checked = intakeSchema.safeParse({ lines });
+  if (!checked.success) {
+    console.error("Intake lines failed validation:", checked.error.issues[0]?.message);
+    return fail("invalid");
+  }
+  return { ok: true, lines: checked.data.lines };
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseIntakeOutput } from "./workload";
+import { parseIntakeOutput, parseRawIntake } from "./workload";
 
 const validLine = {
   modelId: "gpt-6.3-astra",
@@ -13,7 +13,7 @@ const validLine = {
   inferredFields: ["inputTokens", "repeatedPrefixShare"],
 };
 
-describe("intake output validation", () => {
+describe("intake output validation (strict)", () => {
   it("accepts well-formed output, including JSON wrapped in code fences", () => {
     const json = JSON.stringify({ lines: [validLine] });
     expect(parseIntakeOutput(json).ok).toBe(true);
@@ -33,7 +33,20 @@ describe("intake output validation", () => {
   });
 
   it("returns an error instead of throwing on invalid JSON", () => {
-    const r = parseIntakeOutput("Sure! Here is your workload: ...");
-    expect(r.ok).toBe(false);
+    expect(parseIntakeOutput("Sure! Here is your workload: ...").ok).toBe(false);
+  });
+});
+
+describe("intake output validation (model reply structure)", () => {
+  it("accepts a reply with missing optional fields and null values", () => {
+    const r = parseRawIntake('```json\n{"lines":[{"requestsPerMonth":3000,"task":null}]}\n```');
+    expect(r.ok).toBe(true);
+    if (r.ok) expect(r.lines[0].requestsPerMonth).toBe(3000);
+  });
+
+  it("rejects a reply that is not JSON or does not have a lines array", () => {
+    expect(parseRawIntake("I think you use about 3000 requests").ok).toBe(false);
+    expect(parseRawIntake('{"workload":"chat"}').ok).toBe(false);
+    expect(parseRawIntake('{"lines":[{"requestsPerMonth":"many"}]}').ok).toBe(false);
   });
 });

@@ -1,6 +1,6 @@
 # Tests
 
-30 automated tests, written with Vitest. They run in CI on every push (see `.github/workflows/ci.yml`).
+34 automated tests, written with Vitest. They run in CI on every push (see `.github/workflows/ci.yml`).
 
 How to run them:
 
@@ -31,8 +31,10 @@ Covers: cost engine: baseline and levers; cost engine: levers are not double-cou
 
 Covers: plain-English intake pipeline.
 
-- returns validated lines and marks every field the user did not state as estimated
-- treats everything as an estimate when the model claims nothing was stated
+- keeps what the user stated and fills the rest with defaults marked as estimates
+- uses the provider's mid-tier model when only the provider is named, and says so
+- replaces invalid optional values with defaults instead of failing
+- drops a line that has no usable request count
 - shows a clear message when the model finds no workload in the text
 - falls back with a clear message when the model returns unusable output
 - falls back when the model call fails or times out
@@ -51,11 +53,13 @@ Covers: rate limiting; daily spend cap.
 
 ### `src/lib/schemas/workload.test.ts`
 
-Covers: intake output validation.
+Covers: intake output validation (strict); intake output validation (model reply structure).
 
 - accepts well-formed output, including JSON wrapped in code fences
 - rejects an unknown model id and out-of-range shares
 - rejects negative or zero token counts and an empty lines array
 - returns an error instead of throwing on invalid JSON
+- accepts a reply with missing optional fields and null values
+- rejects a reply that is not JSON or does not have a lines array
 
 This file is generated from the test files by `scripts/gen-tests-md.mjs`.

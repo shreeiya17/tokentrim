@@ -3,6 +3,7 @@ import { MODELS } from "../engine/pricing";
 
 const MODEL_IDS = new Set(MODELS.map((m) => m.id));
 
+/** The strict shape every workload line must have before any cost is calculated. */
 export const intakeLineSchema = z.object({
   label: z.string().max(80).optional(),
   modelId: z.string().refine((id) => MODEL_IDS.has(id), { message: "unknown model id" }),
@@ -24,30 +25,50 @@ export const intakeSchema = z.object({
 export type IntakeOutput = z.infer<typeof intakeSchema>;
 export type IntakeParseResult = { ok: true; data: IntakeOutput } | { ok: false; error: string };
 
-/** Parses raw LLM text into validated workload lines. Never throws; callers fall back to the manual form on { ok: false }. */
+function stripFences(raw: string): string {
+  return raw.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
+}
+
+const issueText = (error: z.ZodError) => error.issues.map((i) => `${i.path.join(".") || "root"}: ${i.message}`).join("; ");
+
+/** Parses text into strictly validated workload lines. Never throws. */
 export function parseIntakeOutput(raw: string): IntakeParseResult {
-  const text = raw.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
   let json: unknown;
   try {
-    json = JSON.parse(text);
+    json = JSON.parse(stripFences(raw));
   } catch {
     return { ok: false, error: "Model output was not valid JSON" };
   }
   const parsed = intakeSchema.safeParse(json);
-  if (!parsed.success) {
-    const msg = parsed.error.issues.map((i) => `${i.path.join(".") || "root"}: ${i.message}`).join("; ");
-    return { ok: false, error: msg };
-  }
+  if (!parsed.success) return { ok: false, error: issueText(parsed.error) };
   return { ok: true, data: parsed.data };
 }
 
-/** True when the model answered with an empty list of lines, meaning it found no workload in the text. */
-export function isEmptyIntake(raw: string): boolean {
-  const text = raw.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
+/** What the LLM is allowed to return: loose, with every field optional. Defaults are added later, in code. */
+export const rawIntakeLineSchema = z.object({
+  label: z.string().max(80).nullish(),
+  provider: z.string().nullish(),
+  modelId: z.string().nullish(),
+  requestsPerMonth: z.number().nullish(),
+  inputTokens: z.number().nullish(),
+  outputTokens: z.number().nullish(),
+  task: z.string().nullish(),
+  quality: z.string().nullish(),
+  repeatedPrefixShare: z.number().nullish(),
+  batchableShare: z.number().nullish(),
+});
+export const rawIntakeSchema = z.object({ lines: z.array(rawIntakeLineSchema).max(10) });
+export type RawIntakeLine = z.infer<typeof rawIntakeLineSchema>;
+
+/** Checks the structure of the model's reply. Never throws. */
+export function parseRawIntake(raw: string): { ok: true; lines: RawIntakeLine[] } | { ok: false; error: string } {
+  let json: unknown;
   try {
-    const value = JSON.parse(text) as { lines?: unknown };
-    return Array.isArray(value.lines) && value.lines.length === 0;
+    json = JSON.parse(stripFences(raw));
   } catch {
-    return false;
+    return { ok: false, error: "Model output was not valid JSON" };
   }
+  const parsed = rawIntakeSchema.safeParse(json);
+  if (!parsed.success) return { ok: false, error: issueText(parsed.error) };
+  return { ok: true, lines: parsed.data.lines };
 }

@@ -143,6 +143,7 @@ export default function WorkloadApp() {
   const [intakeText, setIntakeText] = useState("");
   const [intakeBusy, setIntakeBusy] = useState(false);
   const [intakeMsg, setIntakeMsg] = useState("");
+  const [intakeOk, setIntakeOk] = useState(true);
 
   useEffect(() => {
     try {
@@ -206,12 +207,15 @@ export default function WorkloadApp() {
         setAsOf(null);
         setInferred(marks);
         setShowErrors(false);
+        setIntakeOk(true);
         setIntakeMsg("We filled in the form below. Check every value, especially the ones marked Estimated, then calculate.");
       } else {
-        setIntakeMsg(data.message ?? INTAKE_UNAVAILABLE);
+        setIntakeOk(false);
+        setIntakeMsg(`${data.message ?? INTAKE_UNAVAILABLE} Your form below was not changed.`);
       }
     } catch {
-      setIntakeMsg(INTAKE_UNAVAILABLE);
+      setIntakeOk(false);
+      setIntakeMsg(`${INTAKE_UNAVAILABLE} Your form below was not changed.`);
     } finally {
       window.clearTimeout(timer);
       setIntakeBusy(false);
@@ -247,7 +251,7 @@ export default function WorkloadApp() {
           </button>
           <span className="text-sm text-slate-600">{intakeText.length} of {MAX_INTAKE_CHARS} characters</span>
         </div>
-        <p role="status" aria-live="polite" className="mt-3 text-slate-800">{intakeMsg}</p>
+        <div role="status" aria-live="polite">{intakeMsg ? <p className={intakeOk ? "mt-3 rounded-md bg-emerald-50 p-3 text-emerald-900" : "mt-3 rounded-md bg-amber-50 p-3 text-amber-900"}>{intakeMsg}</p> : null}</div>
       </section>
 
       <form onSubmit={onSubmit} noValidate aria-label="Describe your LLM workload">
