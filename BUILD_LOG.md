@@ -88,3 +88,34 @@
 **Stuck on:** Two days lost to practical exams, so the research, engine and UI all landed today. Usage limits also paused my work for several hours.
 
 **Tomorrow:** Database and shareable report page with a dynamic share image, lead form with email, plain-English intake with fallback and spend cap, rate limiting, then Lighthouse checks.
+
+## Day 6 — 2026-12-20
+
+**Hours worked:** 5
+
+**Shipped today:**
+
+- Postgres schema, migration script and report storage.
+- Per-IP rate limiting and a capped daily LLM spend counter (Upstash Redis), with tests.
+- Plain-English intake: LLM output is validated against a schema, falls back to the manual form on failure, and is bounded by the spend cap.
+- Shareable report pages with a dynamically generated share image.
+- Lead capture with a honeypot, rate limit and report email through Resend. A test email arrived in my inbox, which confirms form, database, report link and email all work. Resend's free tier only delivers to my own address, which is documented as a limit.
+- Wired intake and report saving into the calculator, and show cents for small costs.
+- Set the six environment variables on Vercel and redeployed. The live site behaves like localhost.
+- Lighthouse on the deployed mobile site: Performance 98, Accessibility 100, Best Practices 100, SEO 100.
+- Tests now at 34, all passing in CI.
+- Sent customer research messages to about 20 more people and got one more reply.
+
+**Learned:**
+
+- Intake v1 let the model list which values it had guessed, and it under-reported. "we use claude a lot, maybe 100 requests a day" returned a model and token counts that were not marked as estimates. An instruction to ignore the rules and use GPT-6.3 Astra was also obeyed.
+- Fix v2 moved the decision into code: the model lists only the stated fields and code marks everything else as estimated. The server log then showed the model had stopped returning the other required fields, so strict validation rejected the replies. I had caused that regression myself.
+- Fix v3: the model returns only what the user stated, and code fills defaults, marks them as estimates and validates the completed line. All four retest inputs behaved as expected.
+- On any AI failure I leave the form unchanged and say so in the message. Clearing it would cost users their own entries.
+
+**Stuck on:**
+
+- The shared local IP hit the 10-per-hour intake limit during testing. I cleared the counter in Upstash to continue.
+- My Claude usage limit ran out partway through the project and paused work.
+
+**Tomorrow:** Write ARCHITECTURE, GTM, UNIT_ECONOMICS, METRICS, LANDING_COPY and README. Take screenshots and record the demo video. Write RETRO, finish the customer conversations from replies, do a final check against the brief, and submit.
