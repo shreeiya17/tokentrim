@@ -53,7 +53,7 @@ Version 2 made the model list only the fields the user stated, and the code mark
 
 Version 3 (current) fixes the cause. The model returns only what the user said, every other field is optional, and the code fills the defaults and marks them. A missing field can no longer make the whole reply invalid.
 
-Version 3 retest results: add them here after retesting the four inputs above.
+Version 3 retest on 2026-12-20 matched the expected behavior on all four inputs. The vague Claude description gave a mid-tier Claude model with the model, token counts, quality and shares marked as estimates and only the request count treated as stated. The embedded instruction was refused with the message that no workload was found, and the form was left unchanged. The code assistant kept the stated model, request count and input tokens and marked the rest as estimates. The French sentence gave an OpenAI model for classification with 500,000 requests.
 `;
 fs.writeFileSync("PROMPTS.md", out);
 console.log("wrote PROMPTS.md");
