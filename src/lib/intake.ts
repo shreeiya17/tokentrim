@@ -37,7 +37,8 @@ export async function runIntake(text: string, deps: { store: Store; callLlm: Cal
   let result: LlmResult;
   try {
     result = await deps.callLlm(buildSystemPrompt(), `Workload description:\n${trimmed}`);
-  } catch {
+  } catch (err) {
+    console.error("Intake LLM call failed:", err);
     // The reservation stays in place: a call that failed after leaving our server may still have been billed.
     return fail("llm_error");
   }
@@ -48,6 +49,9 @@ export async function runIntake(text: string, deps: { store: Store; callLlm: Cal
   await settleSpend(deps.store, RESERVE_MICRO, actual);
 
   const parsed = parseIntakeOutput(result.content);
-  if (!parsed.ok) return fail("invalid");
+  if (!parsed.ok) {
+    console.error("Intake output rejected:", parsed.error, result.content.slice(0, 300));
+    return fail("invalid");
+  }
   return { ok: true, lines: parsed.data.lines };
 }
