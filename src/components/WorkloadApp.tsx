@@ -256,7 +256,7 @@ export default function WorkloadApp() {
 
       <form onSubmit={onSubmit} noValidate aria-label="Describe your LLM workload">
         <h2 className="text-2xl font-bold">Your workload</h2>
-        <p className="mt-1 text-slate-700">Add one line for each way you call an LLM. Your entries are saved in this browser, so a reload will not lose them.</p>
+        <p className="mt-1 text-slate-700">Add one line for each way you call an LLM. Your entries are saved in this browser, so a reload will not lose them. TokenTrim is for pay-per-token API usage. A flat subscription plan already has a fixed cost.</p>
 
         <div className="mt-6 space-y-6">
           {lines.map((l, i) => {

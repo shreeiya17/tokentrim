@@ -4,6 +4,8 @@
 
 A **backend or platform engineering lead at a seed to Series A startup** (10 to 60 engineers) whose product calls Claude or OpenAI in production, and whose monthly API bill has just passed $2,000. A close second is the **technical founder** at a smaller company who pays the bill by card and has never looked at it line by line.
 
+**Not for:** teams on a flat subscription plan, such as a team plan for a coding assistant, where the cost is already fixed, and large enterprises that buy managed services and track cost in a spreadsheet. One real conversation also told me that teams that have used AI for three or four years have usually built their own optimisation pipelines. TokenTrim is aimed at teams that pay per token and have not built one yet.
+
 ## The moment they need this
 
 Finance or the founder asks why the API invoice grew again, or a new model price drops and someone asks whether to switch. The engineer has one afternoon and no benchmark spreadsheet. They search for phrases like "reduce OpenAI API cost", "Claude prompt caching savings", "Claude vs GPT price per million tokens" and "LLM cost calculator".
