@@ -14,6 +14,8 @@ TokenTrim is a free web tool that shows what you spend on LLM APIs and how much 
 
 ![A shared report page](docs/screenshots/03-shared-report.png)
 
+![Saving the report by email and the shareable link](docs/screenshots/04-save-report.png)
+
 ## What it does
 
 - Describe a workload in your own words. An LLM turns it into form fields and marks every guessed value as estimated. You review everything before any cost is calculated.
