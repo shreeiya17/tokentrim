@@ -116,6 +116,33 @@
 **Stuck on:**
 
 - The shared local IP hit the 10-per-hour intake limit during testing. I cleared the counter in Upstash to continue.
-- My Claude usage limit ran out partway through the project and paused work.
 
 **Tomorrow:** Write ARCHITECTURE, GTM, UNIT_ECONOMICS, METRICS, LANDING_COPY and README. Take screenshots and record the demo video. Write RETRO, finish the customer conversations from replies, do a final check against the brief, and submit.
+
+## Day 7 — 2026-12-21
+
+**Hours worked:** 4
+
+**Shipped today:**
+
+- ARCHITECTURE.md with a system diagram, the data flow from plain-English input to report, cost and latency bounds, and scaling notes.
+- GTM.md, UNIT_ECONOMICS.md, METRICS.md and LANDING_COPY.md with the FAQ.
+- CUSTOMER_CONVERSATIONS.md with three real conversations. All three came from written replies on LinkedIn, not calls, and the file says so.
+- A "not for" paragraph in GTM.md and a line on the form saying TokenTrim is for pay-per-token usage. Both came from the third conversation, where the person said teams on a flat subscription already know their cost and teams using AI for years have built their own optimisation pipelines.
+- A hint on the save form to forward the report.
+- Four screenshots of the live site, added to the README.
+- A short demo video of the user flow and how a request is handled, with the link in the README.
+- README with quick start, environment variables, decisions and known limits.
+- RETRO.md, written from my own build history.
+
+**Learned:**
+
+- A README image broke because the screenshot file ended in `.png.png`. The cause showed in the `ls` output once I looked at the real file name.
+- `git mv` fails if the file was already renamed on disk. Staging the folder with `git add -A` records the rename.
+- A customer reply can narrow who the product is for, and I wrote that change into the audience description instead of only quoting it.
+
+**Stuck on:**
+
+- A pending edit to GTM.md blocked `git pull --rebase` until I committed it.
+
+**Tomorrow:** The deadline is tonight, so I run a final check against the brief and submit the Google Form.
