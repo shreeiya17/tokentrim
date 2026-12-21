@@ -4,7 +4,7 @@ TokenTrim is a free web tool that shows what you spend on LLM APIs and how much 
 
 **Live demo:** https://tokentrim-five-lime.vercel.app/
 
-**Demo video:** VIDEO_LINK_HERE
+**Demo video:** [Watch the walkthrough](https://drive.google.com/file/d/1k0D9Iq6fYGIw_BAGbFxY-as8w1hiLZMe/view?usp=sharing)
 
 ## Screenshots
 
